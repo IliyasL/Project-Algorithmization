@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TEXT ANALYZER — Advanced Text Intelligence System</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#hero"><span class="brand-mark"></span>TEXT<b>ANALYZER</b></a>
+  <nav id="nav">
+    <a href="#input">01 Input</a>
+    <a href="#engine">02 Engine</a>
+    <a href="#telemetry">03 Telemetry</a>
+    <a href="#advanced">04 Advanced</a>
+    <a href="#report">05 Report</a>
+  </nav>
+  <button id="themeBtn" class="ghost small" type="button" aria-label="Toggle theme">THEME</button>
+</header>
+
+<main>
+<section id="hero" class="hero">
+  <div class="hero-slash"></div>
+  <div class="wrap">
+    <p class="tag">SECTION 01 / HERO</p>
+    <h1>TEXT<br><span>ANALYZER</span></h1>
+    <p class="sub">ADVANCED TEXT INTELLIGENCE SYSTEM</p>
+    <p class="lead">Paste a text or upload a .txt file. The Python engine measures characters, words, letters, sentences, palindromes, repeated phrases and more — in English, Russian and (limited) Kazakh.</p>
+    <a class="btn primary" href="#input">START ANALYSIS</a>
+    <div class="hero-stats">
+      <div><b>12</b><span>course topics</span></div>
+      <div><b>0</b><span>external libraries</span></div>
+      <div><b>3</b><span>export formats</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="input" class="block">
+  <div class="wrap">
+    <p class="tag">SECTION 02 / TEXT INPUT</p>
+    <h2>Text input</h2>
+    <div class="panel">
+      <textarea id="text" spellcheck="false" placeholder="Paste or type your text here…"></textarea>
+      <div class="bar">
+        <span id="counter" class="mono">0 characters</span>
+        <span id="error" class="error" role="alert"></span>
+      </div>
+      <div class="controls">
+        <button id="analyzeBtn" class="btn primary" type="button">ANALYZE</button>
+        <button id="clearBtn" class="btn" type="button">CLEAR</button>
+        <button id="pasteBtn" class="btn" type="button">PASTE</button>
+        <label class="btn file">UPLOAD .TXT<input id="fileInput" type="file" accept=".txt,text/plain" hidden></label>
+        <button id="sampleBtn" class="btn ghost" type="button">LOAD SAMPLE</button>
+        <label class="select">LANGUAGE
+          <select id="language">
+            <option value="auto">Auto-detect</option>
+            <option value="en">English</option>
+            <option value="ru">Русский</option>
+            <option value="kk">Қазақша (limited)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="results" hidden>
+<section id="engine" class="block alt">
+  <div class="wrap">
+    <p class="tag">SECTION 03 / ANALYSIS ENGINE</p>
+    <h2>Analysis engine</h2>
+    <p id="langNote" class="note"></p>
+    <div id="kpis" class="kpis"></div>
+  </div>
+</section>
+
+<section id="telemetry" class="block">
+  <div class="wrap">
+    <p class="tag">SECTION 04 / WORD TELEMETRY</p>
+    <h2>Word telemetry</h2>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Word frequency</h3>
+        <div class="toolbar">
+          <div id="sortTabs" class="tabs">
+            <button data-sort="frequency" class="on" type="button">Frequency</button>
+            <button data-sort="rare" type="button">Rarest</button>
+            <button data-sort="alphabet" type="button">A–Z</button>
+            <button data-sort="length" type="button">Length</button>
+          </div>
+          <label class="inline">min count <input id="minCount" type="number" min="1" value="1"></label>
+        </div>
+        <div class="search">
+          <input id="searchInput" type="text" placeholder="Find a word…">
+          <button id="searchBtn" class="btn small" type="button">SEARCH</button>
+        </div>
+        <p id="searchResult" class="note"></p>
+        <div class="table-wrap"><table id="wordTable" class="tech"></table></div>
+        <button id="moreBtn" class="btn ghost small" type="button" hidden>SHOW MORE</button>
+      </div>
+      <div class="panel">
+        <h3>Letter frequency</h3>
+        <div id="vowelBar" class="splitbar"></div>
+        <div id="letterChart" class="bars"></div>
+      </div>
+    </div>
+    <div class="grid3">
+      <div class="panel"><h3>Longest words</h3><div id="longestWords" class="chips"></div><h3>Shortest words</h3><div id="shortestWords" class="chips"></div></div>
+      <div class="panel"><h3>Words used once</h3><div id="onceWords" class="chips"></div></div>
+      <div class="panel"><h3>Repeated words</h3><div id="repeatedWords" class="chips"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><h3>Sentence analysis</h3><div id="sentenceInfo"></div><div id="sentenceChart" class="bars"></div></div>
+      <div class="panel"><h3>Word length distribution</h3><div id="lengthChart" class="bars vertical"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="advanced" class="block alt">
+  <div class="wrap">
+    <p class="tag">SECTION 05 / ADVANCED INTELLIGENCE</p>
+    <h2>Advanced intelligence</h2>
+    <div class="grid3">
+      <div class="panel"><h3>Palindromes</h3><div id="palindromes" class="chips"></div></div>
+      <div class="panel"><h3>Wateriness</h3><div id="gauge" class="gauge"></div><p id="gaugeText" class="note"></p></div>
+      <div class="panel"><h3>Keywords</h3><div id="keywords" class="chips"></div></div>
+    </div>
+    <div class="grid3">
+      <div class="panel"><h3>Repeated word pairs</h3><div class="table-wrap"><table id="bigrams" class="tech"></table></div></div>
+      <div class="panel"><h3>Repeated word triples</h3><div class="table-wrap"><table id="trigrams" class="tech"></table></div></div>
+      <div class="panel"><h3>Stop words found</h3><div id="stopWords" class="chips"></div></div>
+    </div>
+    <div class="panel"><h3>Paragraph analysis</h3><div class="table-wrap"><table id="paragraphTable" class="tech"></table></div></div>
+    <div class="panel limits">
+      <h3>Limitations</h3>
+      <ul>
+        <li>Words are runs of letters; apostrophes and hyphens inside a word are kept. Numbers are not counted as words.</li>
+        <li>Sentences end at . ! ? … — abbreviations such as "Dr." or "т.е." can split a sentence too early.</li>
+        <li>Palindromes are single words of 3+ letters; phrases are not checked.</li>
+        <li>Stop-word lists are short and fixed. The Kazakh list is very small — treat Kazakh results as approximate.</li>
+        <li>Wateriness and keywords are simple frequency heuristics, not linguistic analysis.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="report" class="block">
+  <div class="wrap">
+    <p class="tag">SECTION 06 / DATA REPORT</p>
+    <h2>Data report</h2>
+    <div class="panel">
+      <pre id="summary" class="mono summary"></pre>
+      <div class="controls">
+        <button class="btn primary" data-export="txt" type="button">EXPORT TXT</button>
+        <button class="btn" data-export="csv" type="button">EXPORT CSV</button>
+        <button class="btn" data-export="json" type="button">EXPORT JSON</button>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="foot"><div class="wrap">TEXT ANALYZER · Algorithmization and Programming Languages · Group IT3-2601Mcm</div></footer>
+<script src="js/preview-engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

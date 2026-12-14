@@ -92,3 +92,7 @@ Better Kazakh stop-word list, phrase palindromes, more export options, language-
 
 ## Limitations
 Words are runs of letters (numbers are not words). Sentences end at `. ! ? …`, so abbreviations may split sentences. Stop-word lists are short; wateriness and keywords are simple frequency heuristics.
+
+## Online interface demo
+
+`docs/demo/` contains a browser-only demo of the interface. The analyzer is ported to JavaScript there (`docs/demo/js/preview-engine.js`), so it works without a server and can be shown with GitHub Pages (Settings -> Pages -> branch `main`, folder `/docs`). The real project is the Python application started with `python main.py`.
