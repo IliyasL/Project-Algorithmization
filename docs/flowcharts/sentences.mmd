@@ -1,0 +1,17 @@
+flowchart TD
+A([Start]) --> B[/text/]
+B --> C[normalize text<br/>sentences = empty<br/>current = empty]
+C --> D{More characters?}
+D -- no --> M{current has a word?}
+M -- yes --> N[add current] --> O
+M -- no --> O[/return sentences/] --> Z([End])
+D -- yes --> E{ch is . ! ? or …}
+E -- no --> F{blank line?}
+F -- yes --> G[close sentence if it has a word] --> D
+F -- no --> H[current += ch] --> D
+E -- yes --> I{dot between digits?}
+I -- yes --> H
+I -- no --> J[take end marks and quotes]
+J --> K{current has a word?}
+K -- yes --> L[add to sentences<br/>current = empty] --> D
+K -- no --> D

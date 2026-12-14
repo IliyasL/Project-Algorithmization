@@ -1,0 +1,10 @@
+flowchart TD
+A([Start]) --> B[/words/]
+B --> C{words empty?}
+C -- yes --> D[/return empty string/] --> Z
+C -- no --> E[best = words 0]
+E --> F{More words?}
+F -- yes --> G{len word > len best?}
+G -- yes --> H[best = word] --> F
+G -- no --> F
+F -- no --> I[/return best/] --> Z([End])

@@ -1,0 +1,11 @@
+flowchart TD
+A([Start]) --> B[/table, mode/]
+B --> C{length table <= 1?}
+C -- yes --> D[/return table<br/>base case/]
+C -- no --> E[middle = length // 2]
+E --> F[left = merge_sort first half]
+F --> G[right = merge_sort second half]
+G --> H[result = merge left, right]
+H --> I[/return result/]
+D --> Z([End])
+I --> Z

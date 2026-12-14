@@ -1,0 +1,10 @@
+flowchart TD
+A([Start]) --> B[/text/]
+B --> C[letters = empty list]
+C --> D{More characters?}
+D -- yes --> E{Letter?}
+E -- yes --> F[add lowercase ch<br/>to letters] --> D
+E -- no --> D
+D -- no --> G[freq = count_frequency letters]
+G --> H[/return freq/]
+H --> I([End])

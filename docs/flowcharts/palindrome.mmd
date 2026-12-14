@@ -1,0 +1,11 @@
+flowchart TD
+A([Start]) --> B[/word/]
+B --> C{length word < 2?}
+C -- yes --> D[/return True<br/>base case/]
+C -- no --> E{first letter<br/>!= last letter?}
+E -- yes --> F[/return False/]
+E -- no --> G[inner = word<br/>without first and last]
+G --> H[/return is_palindrome inner<br/>recursive call/]
+D --> Z([End])
+F --> Z
+H --> Z

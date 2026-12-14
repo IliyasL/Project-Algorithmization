@@ -1,0 +1,9 @@
+flowchart LR
+A[Browser<br/>text + ANALYZE] --> B[POST /api/analyze]
+B --> C[server.py<br/>read JSON]
+C --> D[TextAnalyzer<br/>validate]
+D -- empty text --> E[HTTP 400 + message]
+D -- ok --> F[algorithms.py<br/>split, count, sort]
+F --> G[AnalysisReport]
+G --> H[JSON response]
+H --> I[Tables + charts]

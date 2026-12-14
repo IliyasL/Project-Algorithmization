@@ -1,0 +1,9 @@
+flowchart TD
+A([Start]) --> B[/items/]
+B --> C[freq = empty dictionary]
+C --> D{More items?}
+D -- yes --> E{item in freq?}
+E -- yes --> F[freq item += 1] --> D
+E -- no --> G[freq item = 1] --> D
+D -- no --> H[/return freq/]
+H --> I([End])

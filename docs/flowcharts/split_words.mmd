@@ -1,0 +1,15 @@
+flowchart TD
+A([Start]) --> B[/text/]
+B --> C[words = empty list<br/>current = empty string]
+C --> D{More characters?}
+D -- yes --> E{Letter?}
+E -- yes --> F[current += ch] --> D
+E -- no --> G{Inner ' or - ?}
+G -- yes --> F
+G -- no --> H{current not empty?}
+H -- yes --> I[add lowercase current<br/>to words<br/>current = empty] --> D
+H -- no --> D
+D -- no --> J{current not empty?}
+J -- yes --> K[add last word] --> L
+J -- no --> L[/return words/]
+L --> M([End])

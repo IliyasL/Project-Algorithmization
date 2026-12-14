@@ -1,0 +1,8 @@
+flowchart TD
+A([Start]) --> B[/table, word/]
+B --> C[index = 0]
+C --> D{index < length table?}
+D -- yes --> E{table index 0 == word?}
+E -- yes --> F[/return index/] --> Z([End])
+E -- no --> G[index += 1] --> D
+D -- no --> H[/return -1/] --> Z
