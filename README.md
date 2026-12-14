@@ -3,6 +3,8 @@
 Python web application for the course **Algorithmization and Programming Languages** (group IT3-2601Mcm).
 Paste a text or upload a `.txt` file, press **ANALYZE** and get statistics on characters, words, letters, sentences, paragraphs, palindromes, repeated phrases, stop words and more. The same engine also works as a console program.
 
+**Online demo of the interface (GitHub Pages):** https://iliyasl.github.io/Project-Algorithmization/ (the demo runs the analyzer in JavaScript in the browser; the real project is the Python application started with `python main.py`).
+
 ## 1. Project overview
 The server and all algorithms are written in Python using only the standard library. The interface (HTML, CSS, JavaScript) has a "Motorsport Engineering" look: Racing Red, Matte Black, Carbon Grey, White and Silver. No official Ferrari logos or marks are used.
 
